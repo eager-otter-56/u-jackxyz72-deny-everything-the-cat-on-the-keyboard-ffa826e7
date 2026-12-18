@@ -4,6 +4,21 @@
 
 # Deny Everything: The Cat on the Keyboard
 
-One-frame gag: a chubby orange tabby caught sitting squarely on the keyboard, one paw raised palm-out in denial, the other planted on the keys, glowing screen full of typed gibberish ending in "NOT ME."
+One-frame picture entry: a chubby orange tabby sits squarely on a computer
+keyboard, caught mid-crime. One paw is still planted on the keys, the other
+is raised in a "wasn't me" denial gesture, and its wide-eyed innocent face
+stares at the viewer while the monitor behind it glows with huge gibberish
+(`asdfghjkl;;;; qwertyuiop 1234567890 zxcvbnm,,,,, !!!!!!????`) and loose
+keycaps fly through the air.
 
-Run `python3 main.py`; it writes the 1024x1024 picture to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`).
+## How it runs
+
+`main.py` copies the shipped picture `entry.jpg` (1024x1024 JPEG, under the
+1 MiB gate) to `entry.png` in the output directory, resolved from
+`--output`, else `$MAKEFUN_OUTPUT_DIR`, else `/output`.
+
+```sh
+python3 -P -s main.py --output /output
+```
+
+No dependencies beyond the Python 3 standard library. MIT licensed.
