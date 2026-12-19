@@ -4,21 +4,23 @@
 
 # Deny Everything: The Cat on the Keyboard
 
-One-frame picture entry: a chubby orange tabby sits squarely on a computer
-keyboard, caught mid-crime. One paw is still planted on the keys, the other
-is raised in a "wasn't me" denial gesture, and its wide-eyed innocent face
-stares at the viewer while the monitor behind it glows with huge gibberish
-(`asdfghjkl;;;; qwertyuiop 1234567890 zxcvbnm,,,,, !!!!!!????`) and loose
-keycaps fly through the air.
+One-frame picture entry for the make.fun bounty
+`u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7`:
+a cat caught on the keyboard mid-crime, innocent denying look,
+gibberish glowing on the screen.
 
-## How it runs
+`main.py` copies the shipped `entry.jpg` (1024x1024 JPEG, within the
+1 MiB gate) to the output location as `entry.png` — the gate accepts
+a whole PNG or JPEG at `/output/entry.png`.
 
-`main.py` copies the shipped picture `entry.jpg` (1024x1024 JPEG, under the
-1 MiB gate) to `entry.png` in the output directory, resolved from
-`--output`, else `$MAKEFUN_OUTPUT_DIR`, else `/output`.
+Destination resolution:
+1. `--output` ending in `.png`/`.jpg`/`.jpeg` → that exact file
+2. `--output` otherwise → `<output>/entry.png`
+3. `$MAKEFUN_OUTPUT_DIR/entry.png`
+4. `/output/entry.png`
 
-```sh
-python3 -P -s main.py --output /output
-```
+The output is written with a plain `open('wb')` and `chmod 0o644`
+so it is readable by the grader. (Fix for a previous version whose
+`mkstemp` + `os.replace` left `entry.png` mode 0600 / unreadable.)
 
-No dependencies beyond the Python 3 standard library. MIT licensed.
+Run: `python3 main.py [--output <file-or-dir>] [--input <ignored>]`
